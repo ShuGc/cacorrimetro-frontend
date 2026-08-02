@@ -1,0 +1,79 @@
+.profile-page, .profile-result { max-width: 900px; margin: 0 auto; padding: 20px; }
+.profile-header { text-align: center; padding: 30px 20px; }
+.profile-header h1 { font-size: 2.2rem; color: #ff6600; margin: 0 0 8px; }
+.profile-header p { color: #888; }
+
+.profile-search { display: flex; gap: 12px; background: #111118; border: 1px solid #1a1a2e; border-radius: 12px; padding: 20px; }
+.profile-input-wrapper { flex: 1; display: flex; align-items: center; background: #0d0d12; border: 2px solid #222; border-radius: 10px; }
+.profile-input-wrapper:focus-within { border-color: #ff6600; }
+.profile-input-wrapper span { color: #ff6600; font-weight: bold; padding-left: 12px; font-size: 1.2rem; }
+.profile-input-wrapper input { flex: 1; padding: 12px; background: transparent; border: none; color: #eee; font-size: 1rem; font-family: monospace; letter-spacing: 2px; outline: none; }
+.profile-search button { padding: 12px 24px; background: linear-gradient(135deg, #ff6600, #cc3300); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+.profile-search button:hover:not(:disabled) { transform: translateY(-2px); }
+.profile-search button:disabled { opacity: 0.4; }
+.profile-error { background: #1a0000; border: 1px solid #ff000033; border-radius: 8px; padding: 12px; color: #ff6666; text-align: center; margin-top: 14px; }
+
+.profile-back-btn { background: transparent; border: 1px solid #ff6600; color: #ff6600; padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-bottom: 16px; }
+.profile-back-btn:hover { background: #ff660022; }
+
+.profile-info-card { background: #111118; border: 1px solid #1a1a2e; border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+.profile-name-section h2 { color: #eee; margin: 0; font-size: 1.6rem; }
+.profile-tag { color: #666; font-family: monospace; font-size: 0.85rem; }
+.profile-stats { display: flex; gap: 20px; margin-top: 16px; }
+.stat-item { display: flex; flex-direction: column; align-items: center; background: #0d0d12; border-radius: 10px; padding: 14px 20px; flex: 1; }
+.stat-icon { font-size: 1.5rem; margin-bottom: 4px; }
+.stat-value { font-size: 1.4rem; font-weight: bold; color: #eee; }
+.stat-label { font-size: 0.75rem; color: #888; text-transform: uppercase; }
+
+.profile-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.profile-tabs button { flex: 1; padding: 12px; background: #111118; border: 2px solid #222; border-radius: 10px; color: #999; font-size: 0.9rem; font-weight: bold; cursor: pointer; transition: all 0.2s; }
+.profile-tabs button.active { border-color: #ff4444; color: #ff4444; background: #1a0000; }
+.profile-tabs button:hover { border-color: #ff6600; }
+
+/* Deck Section */
+.profile-coward-hero { text-align: center; background: #0d0d12; border: 3px solid; border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+.pch-emoji { font-size: 3rem; }
+.pch-pct { font-size: 3.5rem; font-weight: 900; text-shadow: 0 0 25px currentColor; }
+.pch-title { font-size: 1.3rem; text-transform: uppercase; letter-spacing: 2px; color: #aaa; margin-bottom: 10px; }
+.pch-roast { color: #ccc; font-style: italic; font-size: 0.9rem; margin: 0; }
+
+.profile-combos { background: #111118; border: 1px solid #ff660033; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.profile-combos h3 { color: #ff6600; margin: 0 0 10px; font-size: 0.95rem; }
+.profile-combo-item { padding: 8px; background: #0d0d12; border-radius: 6px; border-left: 3px solid #ff6600; margin-bottom: 6px; color: #ddd; font-size: 0.8rem; }
+
+.profile-cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.profile-card-item { background: #0d0d12; border: 2px solid; border-radius: 10px; padding: 10px; text-align: center; position: relative; }
+.profile-card-item img { width: 50px; height: 50px; object-fit: contain; }
+.profile-card-name { display: block; color: #aaa; font-size: 0.65rem; margin-top: 4px; }
+.profile-card-score { position: absolute; top: -6px; right: -6px; color: white; font-size: 0.6rem; font-weight: bold; padding: 2px 6px; border-radius: 6px; }
+
+/* Battles Section */
+.battles-summary { background: #111118; border: 1px solid #1a1a2e; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.battles-summary h3 { color: #ccc; margin: 0 0 12px; }
+.summary-stats { display: flex; gap: 12px; margin-bottom: 14px; }
+.sum-stat { flex: 1; background: #0d0d12; border-radius: 8px; padding: 12px; text-align: center; }
+.sum-stat.win { border-left: 3px solid #10b981; }
+.sum-stat.loss { border-left: 3px solid #ff4444; }
+.sum-value { display: block; font-size: 1.4rem; font-weight: bold; color: #eee; }
+.sum-label { font-size: 0.7rem; color: #888; text-transform: uppercase; }
+.summary-roast { color: #ccc; font-style: italic; font-size: 0.9rem; margin: 0 0 8px; }
+.summary-card { color: #888; font-size: 0.85rem; margin: 0; }
+.summary-card strong { color: #ff6600; }
+
+.battles-list { display: flex; flex-direction: column; gap: 8px; }
+.battle-item { background: #111118; border: 1px solid #1a1a2e; border-radius: 10px; padding: 14px; display: grid; grid-template-columns: 60px 50px 1fr; gap: 10px; align-items: center; }
+.battle-item.won { border-left: 3px solid #10b981; }
+.battle-item.lost { border-left: 3px solid #ff4444; }
+.battle-result { font-size: 1rem; font-weight: bold; color: #eee; }
+.battle-coward { font-weight: bold; font-size: 0.9rem; }
+.battle-cards { color: #888; font-size: 0.7rem; grid-column: 1 / -1; }
+.battle-roast { color: #aaa; font-size: 0.75rem; font-style: italic; grid-column: 1 / -1; }
+
+.profile-no-battles { text-align: center; padding: 40px; color: #666; }
+
+@media (max-width: 600px) {
+  .profile-stats { flex-wrap: wrap; }
+  .profile-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .summary-stats { flex-wrap: wrap; }
+  .battle-item { grid-template-columns: 1fr 1fr; }
+}

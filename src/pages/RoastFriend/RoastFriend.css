@@ -1,0 +1,512 @@
+/* ========================================
+   ROAST FRIEND - Dark Gaming Theme
+   ======================================== */
+
+.roast-friend {
+  min-height: 80vh;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.roast-header {
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+
+.roast-header h1 {
+  font-size: 2.5rem;
+  color: #ff6600;
+  text-shadow: 0 0 20px #ff660044;
+  margin: 0 0 10px;
+}
+
+.roast-subtitle {
+  color: #888;
+  font-size: 1.05rem;
+}
+
+/* Input Section */
+.roast-input-section {
+  background: #111118;
+  border: 1px solid #1a1a2e;
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.roast-input-container {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.roast-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #0d0d12;
+  border: 2px solid #222;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.roast-input-wrapper:focus-within {
+  border-color: #ff6600;
+}
+
+.roast-input-prefix {
+  color: #ff6600;
+  font-size: 1.3rem;
+  font-weight: bold;
+  padding: 0 0 0 14px;
+}
+
+.roast-input {
+  flex: 1;
+  padding: 14px 14px 14px 6px;
+  background: transparent;
+  border: none;
+  color: #eee;
+  font-size: 1.1rem;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+  outline: none;
+}
+
+.roast-input::placeholder {
+  color: #555;
+  letter-spacing: 1px;
+}
+
+.roast-submit-btn {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #ff6600, #cc3300);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+  box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+}
+
+.roast-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 102, 0, 0.5);
+}
+
+.roast-submit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.roast-error {
+  background: #1a0000;
+  border: 1px solid #ff000033;
+  border-left: 3px solid #ff4444;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #ff6666;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.roast-help {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #1a1a2e;
+}
+
+.roast-help h3 {
+  color: #888;
+  font-size: 0.9rem;
+  margin: 0 0 6px;
+}
+
+.roast-help p {
+  color: #666;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Features */
+.roast-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.roast-feature-card {
+  background: #111118;
+  border: 1px solid #1a1a2e;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.roast-feature-card:hover {
+  border-color: #ff6600;
+  transform: translateY(-3px);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.roast-feature-card h4 {
+  color: #eee;
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.roast-feature-card p {
+  color: #888;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* ========== RESULTADO ========== */
+.roast-result {
+  min-height: 80vh;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.roast-back-btn {
+  background: transparent;
+  border: 1px solid #ff6600;
+  color: #ff6600;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  margin-bottom: 20px;
+}
+
+.roast-back-btn:hover {
+  background: #ff660022;
+}
+
+.roast-result-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Player info */
+.roast-player-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111118;
+  border: 1px solid #1a1a2e;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.player-name-tag h2 {
+  color: #eee;
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+}
+
+.player-tag-display {
+  color: #666;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+}
+
+.player-trophies {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trophy-icon {
+  font-size: 2rem;
+}
+
+.trophy-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.trophy-current {
+  color: #ffd700;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.trophy-best {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+/* Hero */
+.roast-hero {
+  text-align: center;
+  padding: 35px 25px;
+  background: #111118;
+  border: 3px solid;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.roast-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, #ff000008 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.roast-emoji {
+  font-size: 3.5rem;
+  margin-bottom: 8px;
+}
+
+.roast-percentage {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 5px;
+  text-shadow: 0 0 25px currentColor;
+}
+
+.roast-title {
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.roast-bar-container {
+  position: relative;
+  height: 20px;
+  background: #1a1a2e;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.roast-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.roast-bar-labels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #ffffffaa;
+  pointer-events: none;
+}
+
+/* Roast message */
+.roast-message-box {
+  background: linear-gradient(135deg, #1a0000, #111118);
+  border: 1px solid #ff000033;
+  border-left: 4px solid #ff4444;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.roast-message-box h3 {
+  color: #ff4444;
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.roast-message-text {
+  color: #eee;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Combos */
+.roast-combos {
+  background: #111118;
+  border: 1px solid #ff660033;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.roast-combos h3 {
+  color: #ff6600;
+  margin: 0 0 14px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.roast-combo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.roast-combo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  background: #0d0d12;
+  border-radius: 8px;
+  border-left: 3px solid #ff6600;
+  font-size: 0.85rem;
+  color: #ddd;
+}
+
+.roast-combo-icon {
+  flex-shrink: 0;
+}
+
+/* Cards */
+.roast-cards-section {
+  background: #111118;
+  border: 1px solid #1a1a2e;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.roast-cards-section h3 {
+  color: #ccc;
+  margin: 0 0 14px;
+  font-size: 1rem;
+}
+
+.roast-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.roast-card-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #0d0d12;
+  border: 2px solid;
+  border-radius: 10px;
+  position: relative;
+}
+
+.roast-score-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  color: white;
+  font-weight: bold;
+  font-size: 0.7rem;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.roast-card-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.roast-card-info h4 {
+  margin: 0 0 3px;
+  color: #eee;
+  font-size: 0.85rem;
+}
+
+.roast-card-roast {
+  margin: 0;
+  color: #999;
+  font-size: 0.7rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+/* Recommendation */
+.roast-recommendation {
+  text-align: center;
+  padding: 16px;
+  background: #111118;
+  border: 1px solid #333;
+  border-radius: 10px;
+}
+
+.roast-recommendation p {
+  margin: 0;
+  color: #ff9900;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* Share button */
+.roast-share-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #ff6600, #cc3300);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+}
+
+.roast-share-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 102, 0, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .roast-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .roast-input-container {
+    flex-direction: column;
+  }
+
+  .roast-player-info {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .roast-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .roast-percentage {
+    font-size: 3.5rem;
+  }
+}

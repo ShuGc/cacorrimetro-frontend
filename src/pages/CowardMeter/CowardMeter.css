@@ -1,0 +1,812 @@
+/* ========================================
+   COBARDÍMETRO - Estilo Gaming Agresivo
+   ======================================== */
+
+.coward-meter {
+  min-height: 100vh;
+  background: #0a0a0f;
+  color: #e0e0e0;
+  padding-bottom: 60px;
+}
+
+/* HEADER */
+.coward-header {
+  text-align: center;
+  padding: 40px 20px 30px;
+  background: linear-gradient(180deg, #1a0000 0%, #0a0a0f 100%);
+  border-bottom: 2px solid #ff000033;
+}
+
+.coward-header h1 {
+  font-size: 3rem;
+  color: #ff4444;
+  text-shadow: 0 0 20px #ff000066, 0 0 40px #ff000033;
+  margin: 0;
+  letter-spacing: 3px;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { text-shadow: 0 0 20px #ff000066, 0 0 40px #ff000033; }
+  50% { text-shadow: 0 0 30px #ff0000aa, 0 0 60px #ff000066; }
+}
+
+.coward-subtitle {
+  font-size: 1.1rem;
+  color: #aaa;
+  margin: 10px 0 5px;
+}
+
+.coward-warning {
+  font-size: 0.85rem;
+  color: #ff6600;
+  font-style: italic;
+  animation: blink 3s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* WORKSPACE */
+.coward-workspace {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* PANEL DE SELECCIÓN */
+.coward-selected-panel {
+  background: #111118;
+  border: 1px solid #ff000033;
+  border-radius: 16px;
+  padding: 20px;
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+}
+
+.coward-panel-header h2 {
+  color: #ff4444;
+  font-size: 1.1rem;
+  margin: 0 0 15px;
+  text-align: center;
+}
+
+.coward-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.coward-slot {
+  aspect-ratio: 3/4;
+  border: 2px dashed #333;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+  background: #0d0d12;
+}
+
+.coward-slot.filled {
+  border-style: solid;
+  background: #1a1a22;
+}
+
+.coward-slot.filled:hover {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+.coward-slot.filled:hover .coward-slot-remove {
+  opacity: 1;
+}
+
+.coward-slot-remove {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  color: #ff4444;
+  font-size: 0.7rem;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.coward-slot img {
+  width: 85%;
+  height: auto;
+  object-fit: contain;
+}
+
+.coward-slot-elixir {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  background: #000000aa;
+  border-radius: 8px;
+  padding: 1px 4px;
+}
+
+.coward-slot-elixir img {
+  width: 12px;
+  height: 12px;
+}
+
+.coward-slot-elixir span {
+  color: #ff66ff;
+  font-size: 0.65rem;
+  font-weight: bold;
+}
+
+.coward-slot-name {
+  font-size: 0.55rem;
+  color: #aaa;
+  text-align: center;
+  padding: 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.coward-slot-number {
+  font-size: 1.5rem;
+  color: #333;
+  font-weight: bold;
+}
+
+.coward-slot.empty {
+  border-color: #222;
+}
+
+/* BOTÓN ANALIZAR */
+.coward-analyze-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #ff0000, #cc0000);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px #ff000044;
+}
+
+.coward-analyze-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px #ff000066;
+  background: linear-gradient(135deg, #ff2222, #ee0000);
+}
+
+.coward-analyze-btn:disabled {
+  background: #333;
+  color: #666;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.coward-reset-btn {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  color: #888;
+  border: 1px solid #333;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s;
+}
+
+.coward-reset-btn:hover {
+  border-color: #ff4444;
+  color: #ff4444;
+}
+
+.coward-error {
+  color: #ff4444;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* BIBLIOTECA DE CARTAS */
+.coward-library {
+  background: #111118;
+  border: 1px solid #1a1a2e;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.coward-library-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.coward-search {
+  width: 100%;
+  padding: 12px 16px;
+  background: #0d0d12;
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: #eee;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.coward-search:focus {
+  border-color: #ff4444;
+}
+
+.coward-rarity-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.coward-rarity-btn {
+  padding: 6px 12px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: transparent;
+  color: #ccc;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: capitalize;
+}
+
+.coward-rarity-btn.active {
+  color: white;
+  font-weight: bold;
+}
+
+.coward-rarity-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Grid de cartas en biblioteca */
+.coward-cards-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 8px;
+  max-height: 65vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.coward-cards-library::-webkit-scrollbar {
+  width: 6px;
+}
+
+.coward-cards-library::-webkit-scrollbar-track {
+  background: #111;
+}
+
+.coward-cards-library::-webkit-scrollbar-thumb {
+  background: #ff4444;
+  border-radius: 3px;
+}
+
+.coward-lib-card {
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #0d0d12;
+  position: relative;
+}
+
+.coward-lib-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #ff000033;
+}
+
+.coward-lib-card.selected {
+  background: #1a0000;
+  box-shadow: 0 0 15px #ff000044;
+  border-color: #ff4444 !important;
+}
+
+.coward-lib-card.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.coward-check {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  color: #ff4444;
+  font-weight: bold;
+  font-size: 0.8rem;
+  background: #000000cc;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coward-lib-card img {
+  width: 90%;
+  height: auto;
+  object-fit: contain;
+}
+
+.coward-lib-elixir {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  background: #000000aa;
+  border-radius: 6px;
+  padding: 1px 4px;
+}
+
+.coward-lib-elixir img {
+  width: 11px;
+  height: 11px;
+}
+
+.coward-lib-elixir span {
+  color: #ff66ff;
+  font-size: 0.6rem;
+  font-weight: bold;
+}
+
+.coward-lib-name {
+  font-size: 0.6rem;
+  color: #aaa;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  margin-top: 3px;
+}
+
+/* ========================================
+   RESULTADO
+   ======================================== */
+
+.coward-result {
+  min-height: 100vh;
+  background: #0a0a0f;
+  color: #e0e0e0;
+  padding: 20px;
+  padding-bottom: 60px;
+}
+
+.coward-back-btn {
+  background: transparent;
+  border: 1px solid #ff4444;
+  color: #ff4444;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  margin-bottom: 20px;
+}
+
+.coward-back-btn:hover {
+  background: #ff444422;
+}
+
+.coward-result-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* HERO - Porcentaje gigante */
+.coward-hero {
+  text-align: center;
+  padding: 40px 30px;
+  background: #111118;
+  border: 3px solid;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.coward-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, #ff000011 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.coward-emoji {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.coward-percentage {
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 5px;
+  text-shadow: 0 0 30px currentColor;
+  animation: numberPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes numberPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.coward-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.coward-bar-container {
+  position: relative;
+  height: 24px;
+  background: #1a1a22;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.coward-bar-fill {
+  height: 100%;
+  border-radius: 12px;
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 20px #ff000044;
+}
+
+.coward-bar-labels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #ffffffbb;
+  pointer-events: none;
+}
+
+/* ROAST BOX */
+.coward-roast-box {
+  background: linear-gradient(135deg, #1a0000, #111118);
+  border: 1px solid #ff000044;
+  border-left: 4px solid #ff4444;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.coward-roast-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #eee;
+  margin: 0;
+  font-style: italic;
+}
+
+/* COMBOS */
+.coward-combos {
+  background: #111118;
+  border: 1px solid #ff660044;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.coward-combos h3 {
+  color: #ff6600;
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  text-align: center;
+  animation: blink 2s ease-in-out infinite;
+}
+
+.combo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.combo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: #0d0d12;
+  border-radius: 10px;
+  border-left: 3px solid #ff6600;
+}
+
+.combo-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.combo-text {
+  font-size: 0.9rem;
+  color: #ddd;
+}
+
+.combo-total {
+  text-align: center;
+  margin-top: 16px;
+  padding: 10px;
+  background: #ff000022;
+  border-radius: 8px;
+  color: #ff6600;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+/* CARDS SECTION */
+.coward-cards-section {
+  margin-bottom: 24px;
+}
+
+.coward-cards-section h3 {
+  color: #ccc;
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+}
+
+.coward-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.coward-card-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #111118;
+  border: 2px solid;
+  border-radius: 12px;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.coward-card-item:hover {
+  transform: translateX(4px);
+}
+
+.coward-score-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  color: white;
+  font-weight: bold;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #00000066;
+}
+
+.coward-card-img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.coward-card-info h4 {
+  margin: 0 0 4px;
+  color: #eee;
+  font-size: 0.9rem;
+}
+
+.coward-card-roast {
+  margin: 0;
+  color: #999;
+  font-size: 0.75rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+/* HIGHLIGHTS */
+.coward-highlights {
+  background: #111118;
+  border: 1px solid #ff000033;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.coward-highlights h3 {
+  color: #ff4444;
+  margin: 0 0 12px;
+}
+
+.coward-highlights ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.coward-highlights li {
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  background: #0d0d12;
+  border-radius: 8px;
+  border-left: 3px solid #ff4444;
+  font-size: 0.9rem;
+  color: #ddd;
+}
+
+/* RECOMMENDATION */
+.coward-recommendation {
+  text-align: center;
+  padding: 20px;
+  background: #111118;
+  border: 1px solid #333;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.coward-recommendation p {
+  margin: 0;
+  font-size: 1rem;
+  color: #ff9900;
+  font-weight: 500;
+}
+
+/* BREAKDOWN */
+.coward-breakdown {
+  background: #111118;
+  border: 1px solid #1a1a2e;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #1a1a2e;
+}
+
+.breakdown-item:last-child {
+  border-bottom: none;
+}
+
+.breakdown-item.total {
+  border-top: 2px solid #ff4444;
+  margin-top: 8px;
+  padding-top: 14px;
+}
+
+.breakdown-label {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.breakdown-item.total .breakdown-label {
+  color: #ff4444;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.breakdown-value {
+  color: #eee;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.breakdown-value.highlight {
+  color: #ff6600;
+}
+
+.breakdown-item.total .breakdown-value {
+  color: #ff4444;
+  font-size: 1.3rem;
+}
+
+/* Share button */
+.coward-share-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #ff6600, #cc3300);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+  margin-top: 10px;
+}
+
+.coward-share-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 102, 0, 0.5);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .coward-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .coward-selected-panel {
+    position: static;
+  }
+
+  .coward-header h1 {
+    font-size: 2rem;
+  }
+
+  .coward-percentage {
+    font-size: 3.5rem;
+  }
+
+  .coward-title {
+    font-size: 1.3rem;
+  }
+
+  .coward-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .coward-slots {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .coward-cards-library {
+    grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+  }
+
+  .coward-header h1 {
+    font-size: 1.6rem;
+  }
+}

@@ -1,0 +1,713 @@
+/* ========================================
+   DECK BUILDER - Dark Gaming Theme
+   ======================================== */
+
+.deck-builder {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.builder-header {
+  text-align: center;
+  margin-bottom: 25px;
+  padding: 35px 20px;
+  background: #111118;
+  border: 1px solid #1a1a2e;
+  border-radius: 16px;
+}
+
+.builder-header h1 {
+  font-size: 2.2rem;
+  margin: 0 0 8px 0;
+  color: #ff6600;
+  text-shadow: 0 0 20px #ff660033;
+}
+
+.builder-header p {
+  color: #888;
+  font-size: 1rem;
+}
+
+.deck-workspace {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+}
+
+/* Panel de cartas seleccionadas */
+.selected-cards-panel {
+  background: #111118;
+  border: 1px solid #1a1a2e;
+  border-radius: 16px;
+  padding: 20px;
+  height: fit-content;
+  position: sticky;
+  top: 80px;
+}
+
+.panel-header {
+  margin-bottom: 16px;
+}
+
+.panel-header h2 {
+  color: #eee;
+  margin: 0 0 12px 0;
+  font-size: 1.3rem;
+}
+
+.deck-name-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: #0d0d12;
+  border: 1px solid #222;
+  border-radius: 8px;
+  color: #eee;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.deck-name-input:focus {
+  outline: none;
+  border-color: #ff4444;
+}
+
+.selected-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.card-slot {
+  aspect-ratio: 1;
+  border: 2px dashed;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  background: #0d0d12;
+}
+
+.card-slot.empty {
+  border-color: #222;
+}
+
+.card-slot.empty:hover {
+  border-color: #ff4444;
+  background: rgba(255, 68, 68, 0.05);
+}
+
+.card-slot.filled {
+  border-style: solid;
+  padding: 4px;
+}
+
+.card-slot.filled:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.card-slot img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.slot-number {
+  font-size: 1.3rem;
+  color: #333;
+  font-weight: bold;
+}
+
+.card-elixir-mini {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  background: linear-gradient(135deg, #be185d, #9333ea);
+  border-radius: 6px;
+  padding: 2px 5px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.card-elixir-mini img {
+  width: 11px;
+  height: 11px;
+}
+
+.card-elixir-mini span {
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.card-name-mini {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  right: 3px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #ccc;
+  font-size: 0.55rem;
+  padding: 2px;
+  border-radius: 4px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.submit-deck-btn, .reset-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 8px;
+}
+
+.submit-deck-btn {
+  background: linear-gradient(135deg, #ff4444, #cc0000);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 68, 68, 0.3);
+}
+
+.submit-deck-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 68, 68, 0.5);
+}
+
+.submit-deck-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.reset-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: #888;
+}
+
+.reset-btn:hover {
+  background: #1a1a2e;
+  border-color: #ff4444;
+  color: #ff4444;
+}
+
+/* Libreria de cartas */
+.cards-library {
+  background: #111118;
+  border: 1px solid #1a1a2e;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.library-filters {
+  margin-bottom: 16px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: #0d0d12;
+  border: 1px solid #222;
+  border-radius: 8px;
+  color: #eee;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #ff4444;
+}
+
+.rarity-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rarity-filter {
+  padding: 6px 12px;
+  border: 2px solid;
+  border-radius: 8px;
+  color: #ccc;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  transition: all 0.2s;
+  background: transparent;
+}
+
+.rarity-filter:hover {
+  transform: scale(1.05);
+}
+
+.rarity-filter.active {
+  color: white;
+}
+
+.cards-grid-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 10px;
+  max-height: 65vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.cards-grid-library::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cards-grid-library::-webkit-scrollbar-track {
+  background: #0a0a0f;
+  border-radius: 6px;
+}
+
+.cards-grid-library::-webkit-scrollbar-thumb {
+  background: #ff4444;
+  border-radius: 6px;
+}
+
+.card-library {
+  background: #0d0d12;
+  border: 2px solid;
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.card-library:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.card-library.selected {
+  border-width: 3px;
+  box-shadow: 0 0 15px currentColor;
+  background: #1a0000;
+}
+
+.card-library.disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.card-library.disabled:hover {
+  transform: none;
+}
+
+.check-mark {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: #ff4444;
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.8rem;
+  z-index: 10;
+}
+
+.card-library img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+
+.card-elixir-lib {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: linear-gradient(135deg, #be185d, #9333ea);
+  border-radius: 6px;
+  padding: 2px 5px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.card-elixir-lib img {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+}
+
+.card-elixir-lib span {
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.card-name-lib {
+  display: block;
+  color: #aaa;
+  font-size: 0.7rem;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ========== RESULTADO ========== */
+.deck-builder-result {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.back-button {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid #ff4444;
+  border-radius: 10px;
+  color: #ff4444;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 20px;
+}
+
+.back-button:hover {
+  background: #ff444422;
+}
+
+.result-container {
+  background: #111118;
+  border: 1px solid #1a1a2e;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+/* Rating Hero (result) */
+.deck-builder-result .rating-hero {
+  background: #0d0d12;
+  border: 3px solid;
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  margin-bottom: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.deck-builder-result .rating-score {
+  font-size: 4.5rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  text-shadow: 0 0 30px currentColor;
+}
+
+.deck-builder-result .rating-max {
+  font-size: 1.8rem;
+  opacity: 0.4;
+}
+
+.deck-builder-result .rating-label {
+  color: #888;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.deck-builder-result .rating-recommendation {
+  color: #eee;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.deck-info-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #1a1a2e;
+}
+
+.deck-info-section h2 {
+  color: #eee;
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.deck-builder-result .elixir-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #9333ea, #be185d);
+  padding: 12px 20px;
+  border-radius: 12px;
+}
+
+.deck-builder-result .elixir-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.deck-builder-result .elixir-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.deck-builder-result .elixir-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+  line-height: 1;
+}
+
+.deck-builder-result .elixir-label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+}
+
+/* Metrics */
+.deck-builder-result .rating-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.deck-builder-result .metric-card {
+  background: #0d0d12;
+  border: 1px solid #1a1a2e;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.deck-builder-result .metric-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.deck-builder-result .metric-icon {
+  font-size: 1.3rem;
+}
+
+.deck-builder-result .metric-name {
+  color: #ccc;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.deck-builder-result .metric-bar {
+  background: #1a1a2e;
+  height: 6px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.deck-builder-result .metric-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 1s ease;
+}
+
+.deck-builder-result .metric-value {
+  color: #888;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Analysis */
+.deck-builder-result .analysis-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.deck-builder-result .strengths-box,
+.deck-builder-result .weaknesses-box {
+  background: #0d0d12;
+  border: 1px solid #1a1a2e;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.deck-builder-result .strengths-box {
+  border-left: 3px solid #10b981;
+}
+
+.deck-builder-result .weaknesses-box {
+  border-left: 3px solid #ff4444;
+}
+
+.deck-builder-result .strengths-box h3,
+.deck-builder-result .weaknesses-box h3 {
+  margin: 0 0 12px 0;
+  color: #eee;
+  font-size: 1.1rem;
+}
+
+.deck-builder-result .strengths-box ul,
+.deck-builder-result .weaknesses-box ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.deck-builder-result .strengths-box li,
+.deck-builder-result .weaknesses-box li {
+  color: #999;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background: #111118;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+/* Deck cards result grid */
+.deck-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.deck-card-result {
+  background: #0d0d12;
+  border: 2px solid;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.deck-card-result:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.deck-card-result .card-number {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #000000cc;
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.75rem;
+  border: 1px solid #333;
+}
+
+.card-elixir-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: linear-gradient(135deg, #be185d, #9333ea);
+  padding: 4px 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.card-elixir-badge img {
+  width: 16px;
+  height: 16px;
+}
+
+.card-elixir-badge span {
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.card-image-result {
+  width: 80%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 20px auto 8px;
+  display: block;
+}
+
+.deck-card-result h4 {
+  color: #eee;
+  margin: 8px 0;
+  font-size: 0.85rem;
+}
+
+.deck-card-result .rarity-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.error-message {
+  background: #1a0000;
+  border: 2px solid #ff000033;
+  border-radius: 12px;
+  padding: 16px;
+  color: #ff6666;
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .deck-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .selected-cards-panel {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .deck-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .selected-cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .builder-header h1 {
+    font-size: 1.6rem;
+  }
+}
